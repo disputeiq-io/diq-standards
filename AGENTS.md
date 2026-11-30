@@ -1,10 +1,11 @@
 # diq-standards
 
 Source of truth for engineering standards, lint rules, commit conventions, GitHub rulesets,
-and the shared `disputeiq-engineering` AI agent skill across `disputeiq-io`.
+and the shared `disputeiq-engineering` and `disputeiq-feature-delivery` AI agent skills across `disputeiq-io`.
 
 ## Key paths
 - `.agents/skills/disputeiq-engineering/SKILL.md`: Organization-wide engineering skill synced to all repos.
+- `.agents/skills/disputeiq-feature-delivery/SKILL.md`: Mandatory 5-gate feature delivery workflow (Superpowers checks, Playwright E2E, PR + code review, comment resolution, README & GitHub description sync).
 - `config/checkstyle/checkstyle.xml`: Shared Checkstyle ruleset (packaged by `diq-build-config`).
 - `config/commitlint/commitlint.config.mjs`: Conventional Commits enforcement rules.
 - `config/lefthook/`: Pre-commit, commit-msg, and pre-push hook templates for Java and TypeScript repos.

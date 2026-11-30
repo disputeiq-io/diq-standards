@@ -1,10 +1,12 @@
 # diq-standards
 
-Central engineering standards and developer-experience tooling for the **DisputeIQ** polyrepo platform (`disputeiq-io`).
+Central engineering standards, skills, and developer-experience tooling for the **DisputeIQ** polyrepo platform (`disputeiq-io`).
 
 ## Contents
 
-- **Agent Skill**: [SKILL.md](.agents/skills/disputeiq-engineering/SKILL.md)
+- **Agent Skills**:
+  - [disputeiq-engineering](.agents/skills/disputeiq-engineering/SKILL.md) — Core repository rules, golden invariants, virtual threads, idempotency, RAG/AI gates, and Definition of Done.
+  - [disputeiq-feature-delivery](.agents/skills/disputeiq-feature-delivery/SKILL.md) — Mandatory 5-gate delivery workflow (Superpowers plugin checks, Playwright E2E in `diq-e2e`, PR creation & independent code review, solving all PR comments, and updating `README.md` + GitHub repo descriptions).
 - **Checkstyle**: [checkstyle.xml](config/checkstyle/checkstyle.xml)
 - **Commitlint & Lefthook**: [commitlint.config.mjs](config/commitlint/commitlint.config.mjs), [lefthook-java.yml](config/lefthook/lefthook-java.yml), [lefthook-web.yml](config/lefthook/lefthook-web.yml)
 - **Git & Editor Hygiene**: [.gitignore](config/git/.gitignore), [.gitattributes](config/git/.gitattributes), [.editorconfig](config/git/.editorconfig)
