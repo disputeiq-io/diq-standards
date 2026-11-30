@@ -201,7 +201,7 @@ jobs:
 - **Consumes**: $($svc.Consumes)
 - **Verification**: ``.\gradlew.bat check``
 
-Follow ``.agents/skills/disputeiq-engineering/SKILL.md``.
+Follow ``.agents/skills/disputeiq-engineering/SKILL.md`` and ``.agents/skills/disputeiq-feature-delivery/SKILL.md``.
 "@
     Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content $agentsMd
 
@@ -248,7 +248,7 @@ function Initialize-ScaffoldRepo {
         }
     }
     if (-not (Test-Path (Join-Path $repoPath "AGENTS.md"))) {
-        Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content "# $($spec.Name)`n`n$($spec.Description)`n`nFollow ``.agents/skills/disputeiq-engineering/SKILL.md``."
+        Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content "# $($spec.Name)`n`n$($spec.Description)`n`nFollow ``.agents/skills/disputeiq-engineering/SKILL.md`` and ``.agents/skills/disputeiq-feature-delivery/SKILL.md``."
     }
     if (-not (Test-Path (Join-Path $repoPath "README.md"))) {
         Write-Utf8NoBom -Path (Join-Path $repoPath "README.md") -Content "# $($spec.Name)`n`n$($spec.Description)"

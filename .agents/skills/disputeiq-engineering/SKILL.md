@@ -66,9 +66,9 @@ changes, tests with every behaviour change, and decisions explained briefly.
    `requesting-code-review`, `receiving-code-review`, `verification-before-completion`), Playwright
    E2E (`diq-e2e`), PR with code review & solved comments, plus `README.md` & GitHub description
    updates.
-7. **Do not weaken a quality gate** (lint rules, coverage thresholds, ArchUnit rules, eval
+8. **Do not weaken a quality gate** (lint rules, coverage thresholds, ArchUnit rules, eval
    thresholds, Kyverno/Istio policies) to make something pass. Fix the code or ask.
-8. **No secrets in Git.** Use External Secrets references. For local use, `.env.local` (gitignored).
+9. **No secrets in Git.** Use External Secrets references. For local use, `.env.local` (gitignored).
 
 ---
 
@@ -275,7 +275,7 @@ On Windows, use `.\gradlew.bat` if `./gradlew` is not available in the current s
 - [ ] Tenant-scoped end to end; isolation test added for new data paths
 - [ ] Idempotent mutations; duplicate-delivery test added
 - [ ] Unit + integration tests pass; coverage gate met; no new lint warnings
-- [ ] Playwright E2E specs updated & passing in `diq-e2e` (plus Playwright MCP check for UI)
+- [ ] Playwright E2E specs updated & passing in `diq-e2e` + Playwright MCP UI check (for runtime/UI/API changes; N/A for docs/standards-only repos)
 - [ ] Evals run and deltas reported (AI changes only)
 - [ ] Observability: spans and metrics for new I/O; no sensitive data in logs
 - [ ] Helm/AuthorizationPolicy/KafkaTopic follow-ups identified
