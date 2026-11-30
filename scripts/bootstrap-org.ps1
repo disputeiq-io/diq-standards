@@ -14,10 +14,14 @@ $StandardsDir = Join-Path $Root "diq-standards"
 $TemplateJavaDir = Join-Path $Root "diq-template-java"
 $TemplateWebDir = Join-Path $Root "diq-template-web"
 $SkillSrc = Join-Path $StandardsDir ".agents\skills\disputeiq-engineering\SKILL.md"
+$DeliverySkillSrc = Join-Path $StandardsDir ".agents\skills\disputeiq-feature-delivery\SKILL.md"
 $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 if (-not (Test-Path $SkillSrc)) {
     throw "Cannot find canonical SKILL.md at $SkillSrc"
+}
+if (-not (Test-Path $DeliverySkillSrc)) {
+    throw "Cannot find canonical SKILL.md at $DeliverySkillSrc"
 }
 
 function Write-Utf8NoBom {
@@ -73,6 +77,10 @@ function Sync-CommonGovernance {
         $skillDstDir = Join-Path $RepoPath ".agents\skills\disputeiq-engineering"
         New-Item -ItemType Directory -Force -Path $skillDstDir | Out-Null
         Copy-Item $SkillSrc (Join-Path $skillDstDir "SKILL.md") -Force
+
+        $deliveryDstDir = Join-Path $RepoPath ".agents\skills\disputeiq-feature-delivery"
+        New-Item -ItemType Directory -Force -Path $deliveryDstDir | Out-Null
+        Copy-Item $DeliverySkillSrc (Join-Path $deliveryDstDir "SKILL.md") -Force
     }
 }
 
@@ -193,7 +201,7 @@ jobs:
 - **Consumes**: $($svc.Consumes)
 - **Verification**: ``.\gradlew.bat check``
 
-Follow ``.agents/skills/disputeiq-engineering/SKILL.md``.
+Follow ``.agents/skills/disputeiq-engineering/SKILL.md`` and ``.agents/skills/disputeiq-feature-delivery/SKILL.md``.
 "@
     Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content $agentsMd
 
@@ -240,7 +248,7 @@ function Initialize-ScaffoldRepo {
         }
     }
     if (-not (Test-Path (Join-Path $repoPath "AGENTS.md"))) {
-        Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content "# $($spec.Name)`n`n$($spec.Description)`n`nFollow ``.agents/skills/disputeiq-engineering/SKILL.md``."
+        Write-Utf8NoBom -Path (Join-Path $repoPath "AGENTS.md") -Content "# $($spec.Name)`n`n$($spec.Description)`n`nFollow ``.agents/skills/disputeiq-engineering/SKILL.md`` and ``.agents/skills/disputeiq-feature-delivery/SKILL.md``."
     }
     if (-not (Test-Path (Join-Path $repoPath "README.md"))) {
         Write-Utf8NoBom -Path (Join-Path $repoPath "README.md") -Content "# $($spec.Name)`n`n$($spec.Description)"
