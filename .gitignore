@@ -3,6 +3,7 @@ target/
 build/
 .gradle/
 out/
+bin/
 dist/
 coverage/
 *.jar
